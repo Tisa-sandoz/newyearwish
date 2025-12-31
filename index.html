@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sandra ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 105, 180, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #6c5b7b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+            position: relative;
+        }
+
+        .name-highlight {
+            display: inline-block;
+            position: relative;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #6c5b7b;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .message {
+            font-size: 1.15em;
+            line-height: 2;
+            color: #333;
+            margin: 30px 0;
+            animation: fadeIn 2s ease;
+            position: relative;
+        }
+
+        .interactive-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(192, 108, 132, 0.1));
+            border-radius: 20px;
+            border: 2px dashed rgba(255, 107, 157, 0.3);
+        }
+
+        .memory-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #ff6b9d;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .memory-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        .memory-title {
+            font-weight: bold;
+            color: #c06c84;
+            margin-bottom: 5px;
+        }
+
+        .interactive-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: all 0.4s;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .interactive-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .interactive-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .reveal {
+            animation: slideUp 0.8s ease;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 2em;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            font-size: 25px;
+            animation: float 4s ease-in infinite;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        .rose {
+            position: fixed;
+            font-size: 40px;
+            animation: floatRose 6s ease-in infinite;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatRose {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1200px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .question {
+            font-size: 1.6em;
+            color: #c06c84;
+            font-weight: bold;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.15), rgba(192, 108, 132, 0.15));
+            border-radius: 20px;
+            border: 3px solid rgba(255, 107, 157, 0.3);
+        }
+
+        .final-message {
+            font-size: 1.3em;
+            color: #ff6b9d;
+            margin-top: 30px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.6; transform: scale(1.3) rotate(180deg); }
+        }
+
+        .hover-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9));
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .hover-card:hover {
+            border-color: #ff6b9d;
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .countdown {
+            font-size: 2.5em;
+            color: #ff6b9d;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .letter-animation {
+            display: inline-block;
+            animation: letterPop 0.5s ease;
+        }
+
+        @keyframes letterPop {
+            0% { transform: translateY(20px); opacity: 0; }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 107, 157, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0); }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #ff6b9d;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+            display: inline-block;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff6b9d; }
+        }
+
+        .flower-petal {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            animation: petalFall 8s linear infinite;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .card { padding: 40px 30px; }
+            .message { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div id="petals"></div>
+
+    <div class="container">
+        <div class="card">
+            <div id="section1">
+                <h1>Dear <span class="name-highlight">Sandra</span> <span class="sparkle">✨</span></h1>
+                <p class="subtitle">As we welcome 2026 together...</p>
+                <div class="countdown" id="countdown">2026</div>
+                <p class="message">
+                    I've been thinking about how to express what's been on my heart, and I realized that sometimes the most meaningful things deserve something special. So I made this for you—not perfect, but honest and from the heart.
+                </p>
+                <p class="message" style="color: #c06c84; font-style: italic;">
+                    Every word here, every animation, every little detail... I put them together thinking of you.
+                </p>
+                <button class="interactive-btn pulse-btn" onclick="showSection2()">
+                    <span>Click to continue <span class="heart">♥</span></span>
+                </button>
+            </div>
+
+            <div id="section2" class="hidden">
+                <h2 style="color: #c06c84; margin-bottom: 30px; font-size: 2.2em;">Why You're Special to Me</h2>
+                <p class="message">
+                    Sandra, I want you to know some things I've noticed about you. Hover over each one...
+                </p>
+                
+                <div class="interactive-section">
+                    <div class="hover-card" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3))'">
+                        <div class="memory-title">Your Smile ☀️</div>
+                        <div>It lights up everything around you. When you smile, it feels like the world gets a little brighter, and I can't help but smile too.</div>
+                    </div>
+                    
+                    <div class="hover-card" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3))'">
+                        <div class="memory-title">Your Avoiding Mentality 😅</div>
+                        <div>Honestly? Sometimes you make me feel like a complete fool when you avoid me. But even that made me realize how much I want your attention, how much every moment with you matters to me.</div>
+                    </div>
+                    
+                    <div class="hover-card" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3))'">
+                        <div class="memory-title">Your 5 Minutes ⏰</div>
+                        <div>Those random 5 minutes you give me? They're everything. They make me want to find every excuse to be around you again, just hoping for another 5 minutes more.</div>
+                    </div>
+                    
+                    <div class="hover-card" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3))'">
+                        <div class="memory-title">Your Meeting Plans 🏆</div>
+                        <div>When you actually say yes to meeting up? It feels like winning an Oscar. No joke. I celebrate internally like I just won the lottery because your time is that precious to me.</div>
+                    </div>
+                    
+                    <div class="hover-card" onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3))'">
+                        <div class="memory-title">Your Presence 🌸</div>
+                        <div>Simply being around you brings a sense of peace and joy. Every conversation, every moment feels meaningful, even when you're driving me crazy.</div>
+                    </div>
+                </div>
+                
+                <button class="interactive-btn" onclick="showSection3()">
+                    <span>This means everything <span class="sparkle">💫</span></span>
+                </button>
+            </div>
+
+            <div id="section3" class="hidden">
+                <h2 style="color: #c06c84; margin-bottom: 30px; font-size: 2.2em;">My Hope for Us</h2>
+                <p class="message">
+                    I've spent time thinking about what I truly want, and it always comes back to you. Not in a way that's rushed or pressured, but in a way that feels right—natural, honest, and full of respect.
+                </p>
+                <p class="message">
+                    I imagine us growing together, supporting each other's dreams, laughing through the good times, and standing strong through the challenges. I imagine late-night conversations, shared adventures, and building something beautiful together.
+                </p>
+                
+                <div class="question">
+                    Sandra, would you like to start 2026 together? <span class="heart">♥</span>
+                    <p style="font-size: 0.6em; margin-top: 15px; font-weight: normal; color: #6c5b7b;">
+                        To see where this connection takes us, to grow as individuals and together, to explore what we could become?
+                    </p>
+                </div>
+                
+                <button class="interactive-btn" onclick="showFinal()">
+                    <span>See what I really mean <span class="sparkle">✨</span></span>
+                </button>
+            </div>
+
+            <div id="section4" class="hidden">
+                <h2 style="color: #ff6b9d; margin-bottom: 30px; font-size: 2.5em;">From My Heart to Yours <span class="sparkle">💖</span></h2>
+                <p class="message">
+                    Sandra, I spent hours creating this for you because you deserve effort, thought, and sincerity. You deserve someone who sees all the wonderful things that make you who you are.
+                </p>
+                <p class="message">
+                    Look, I know I can be a lot sometimes. But I promise—enth aahnelum koode ninno maryathekk. I'm not going anywhere, not like others who just disappear.
+                </p>
+                <p class="final-message">
+                    Chooledth aatikko, but baakilore pole povilla. Kaanathpole poya nalla kind kittum from me though! 😄
+                    <br><br>
+                    And whatever happens, thank you for being you. 
+                    <br>
+                    You've already made my life better just by being in it.
+                </p>
+                <p class="message" style="margin-top: 40px; font-size: 1.2em; color: #c06c84;">
+                    Here's to 2026, to new beginnings, to courage, and to you. <span class="heart">♥</span>
+                </p>
+                
+                <div style="margin-top: 40px;">
+                    <button class="interactive-btn" onclick="createMagic()" style="margin-top: 20px;">
+                        <span>Create magic together ✨</span>
+                    </button>
+                    <button class="interactive-btn" onclick="showLetter()" style="background: linear-gradient(135deg, #6c5b7b 0%, #c06c84 100%);">
+                        <span>One more thing... 💌</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="section5" class="hidden">
+                <h2 style="color: #ff6b9d; margin-bottom: 30px; font-size: 2em;">P.S. Sandra</h2>
+                <p class="message" style="font-size: 1.1em;">
+                    ee yearum mind aakaand nadana orotta time ghosting kaanam nnit kindi dialogue adich vanna appo kaanam baaki 🔪.
+                </p>
+                <p class="message">
+                    Stay hydrated. Stay bold. I’ll be somewhere in the background     </p>
+                <p class="message">
+                   ini ippo developer style parayanel athum aavam - No deadlines. No expectations. I’ll stay in scope.
+                </p>
+                <p class="final-message" style="font-size: 1.4em; margin-top: 30px;">
+                    So... what do you say? <span class="heart">♥</span>
+                    <br><br>
+                    <span style="font-size: 0.8em; color: #6c5b7b;">
+                        (new year aayit korch cheetha vili irikette - poda potta 🐴)
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create falling petals
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'flower-petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                petalsContainer.appendChild(petal);
+                
+                setTimeout(() => petal.remove(), 8000);
+            }, 800);
+        }
+        createPetals();
+
+        // Countdown animation
+        let count = 2026;
+        const countdownEl = document.getElementById('countdown');
+        const countInterval = setInterval(() => {
+            count--;
+            countdownEl.textContent = count;
+            if (count <= 2024) {
+                clearInterval(countInterval);
+                countdownEl.textContent = "2026 ✨";
+            }
+        }, 50);
+
+        function showSection2() {
+            document.getElementById('section1').classList.add('hidden');
+            document.getElementById('section2').classList.remove('hidden');
+            document.getElementById('section2').classList.add('reveal');
+            createHearts();
+        }
+
+        function showSection3() {
+            document.getElementById('section2').classList.add('hidden');
+            document.getElementById('section3').classList.remove('hidden');
+            document.getElementById('section3').classList.add('reveal');
+            createRoses();
+        }
+
+        function showFinal() {
+            document.getElementById('section3').classList.add('hidden');
+            document.getElementById('section4').classList.remove('hidden');
+            document.getElementById('section4').classList.add('reveal');
+            createHearts();
+        }
+
+        function showLetter() {
+            document.getElementById('section4').classList.add('hidden');
+            document.getElementById('section5').classList.remove('hidden');
+            document.getElementById('section5').classList.add('reveal');
+            createMagic();
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '♥';
+                    heart.className = 'floating-hearts';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.color = ['#ff6b9d', '#c06c84', '#ffb6c1'][Math.floor(Math.random() * 3)];
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 150);
+            }
+        }
+
+        function createRoses() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const rose = document.createElement('div');
+                    rose.innerHTML = '🌹';
+                    rose.className = 'rose';
+                    rose.style.left = Math.random() * 100 + '%';
+                    rose.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(rose);
+                    
+                    setTimeout(() => rose.remove(), 6000);
+                }, i * 200);
+            }
+        }
+
+        function createMagic() {
+            createHearts();
+            setTimeout(createRoses, 1000);
+            setTimeout(createHearts, 2000);
+            
+            // Create sparkles
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.className = 'floating-hearts';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    sparkle.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Initial magic on load
+        window.addEventListener('load', () => {
+            setTimeout(createHearts, 1500);
+        });
+    </script>
+</body>
+</html>
